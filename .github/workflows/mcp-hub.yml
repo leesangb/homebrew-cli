@@ -1,0 +1,37 @@
+name: Sync MCP Hub cask
+
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-mcp-hub
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Render cask from the latest published release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/leesangb/mcp-hub/releases/latest | ruby scripts/sync-mcp-hub.rb
+      - name: Update tap
+        run: |
+          if [[ ! -f Casks/mcp-hub.rb ]]; then exit 0; fi
+          ruby -c Casks/mcp-hub.rb
+          git add Casks/mcp-hub.rb
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update MCP Hub cask"
+          git pull --rebase origin main
+          git push origin HEAD:main

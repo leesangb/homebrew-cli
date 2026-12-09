@@ -30,3 +30,15 @@ Upgrade with Homebrew:
 ```bash
 brew upgrade wt
 ```
+
+## MCP Hub
+
+Install the Apple Silicon macOS app and its `mh` command after the v0.3.0 cask is published:
+
+```sh
+brew install --cask leesangb/cli/mcp-hub
+mh status
+mh app
+```
+
+If Homebrew asks you to trust the cask, run `brew trust --cask leesangb/cli/mcp-hub` and retry. Upgrade with `brew upgrade --cask mcp-hub`.
