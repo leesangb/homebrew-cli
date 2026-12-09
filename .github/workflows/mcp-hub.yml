@@ -23,6 +23,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          if [[ "$(gh release list --repo leesangb/mcp-hub --exclude-drafts --exclude-pre-releases \
+              --limit 1 --json tagName)" == "[]" ]]; then
+            echo "Waiting for the first public release."
+            exit 0
+          fi
           gh api repos/leesangb/mcp-hub/releases/latest | ruby scripts/sync-mcp-hub.rb
       - name: Update tap
         run: |
