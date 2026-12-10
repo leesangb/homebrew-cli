@@ -1,6 +1,6 @@
 cask "mcp-hub" do
-  version "0.4.0"
-  sha256 "c907508407f04f9b361340e828a31da2543820590fe86e79e251de5139ce4f8f"
+  version "0.5.0"
+  sha256 "ffc4d23eb3f09a43a83f4138c9cdaf980d2bfb8cfec0051ff109b1950b41769f"
 
   url "https://github.com/leesangb/mcp-hub/releases/download/v#{version}/MCP-Hub-macOS-arm64.dmg"
   name "MCP Hub"
